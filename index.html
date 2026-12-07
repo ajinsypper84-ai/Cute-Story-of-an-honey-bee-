@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b163e">
+<title>Our Little Forever 💗</title>
+<style>
+:root{--pink:#ff8fbd;--rose:#ff4f91;--wine:#4b1738;--cream:#fff5fa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#fff;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 10%,#9d416f 0,#4b1738 48%,#210d22 100%);min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.bg-glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 75%,#ff7eae20,transparent 30%),radial-gradient(circle at 85% 20%,#ffc5df20,transparent 26%);z-index:-1}
+.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.heart{position:absolute;bottom:-50px;color:#ffb2d2;opacity:0;animation:floatUp linear infinite;text-shadow:0 0 18px #ff78b5}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0) scale(.7);opacity:0}12%{opacity:.7}85%{opacity:.45}100%{transform:translateY(-115vh) rotate(35deg) scale(1.35);opacity:0}}
+main{position:relative;z-index:1}
+section{padding:70px 20px;max-width:1100px;margin:auto;text-align:center}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:#ffd2e4;font:12px Arial,sans-serif}
+h1,h2{font-weight:normal;text-shadow:0 4px 25px #20051c}
+h1{font-size:clamp(42px,8vw,84px);line-height:1.04;margin:18px 0}
+h2{font-size:clamp(32px,5vw,52px);margin:0 0 15px}
+p{line-height:1.7;color:#ffe6f0}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero .sub{font-size:18px;max-width:560px;margin:0 auto 28px}
+.primary,.secondary{border:0;border-radius:999px;padding:15px 27px;font: bold 14px Arial,sans-serif;letter-spacing:.04em;transition:.2s}
+.primary{background:linear-gradient(135deg,#ffd5e6,#ff78ae);color:#581738;box-shadow:0 10px 35px #ff5c9b55}
+.primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px #ff5c9b88}
+.secondary{background:#ffffff16;color:#fff;border:1px solid #ffffff55}
+.music{position:fixed;right:16px;top:16px;z-index:5;background:#ffffff18;border:1px solid #ffffff55;color:white;border-radius:99px;padding:11px 15px;backdrop-filter:blur(12px);font:13px Arial,sans-serif}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:42px auto 0}
+.frame{padding:12px 12px 18px;background:linear-gradient(145deg,#fff3f8,#e8b9cd 50%,#fff0f7);border-radius:5px;box-shadow:0 18px 35px #16081788;transform:rotate(var(--tilt));transition:.3s}
+.frame:hover{transform:translateY(-8px) rotate(0) scale(1.025)}
+.frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:linear-gradient(135deg,#f8bfd5,#8d416b)}
+.frame figcaption{color:#6b2449;font:italic 16px Georgia,serif;padding-top:12px}
+.gallery-note{font:13px Arial,sans-serif;color:#ffd6e7;margin-top:25px}
+.question{padding-top:90px;padding-bottom:110px}
+.question-card{max-width:760px;margin:30px auto 0;padding:clamp(28px,6vw,60px);border:1px solid #ffffff40;border-radius:28px;background:linear-gradient(145deg,#ffffff18,#ffffff08);box-shadow:0 25px 80px #14071580;backdrop-filter:blur(12px)}
+.big-heart{font-size:56px;display:block;margin-bottom:12px;animation:pulse 1.7s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:28px}
+#noBtn{position:relative}
+.final{display:none;min-height:80vh;align-items:center;justify-content:center;flex-direction:column}
+.final.show{display:flex}
+.final h2{font-size:clamp(42px,8vw,78px);color:#ffd2e4}
+.final p{font-size:20px;max-width:600px}
+footer{padding:25px;text-align:center;color:#e8b4cd;font:12px Arial,sans-serif}
+@media(max-width:720px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gallery .frame:last-child:nth-child(odd){grid-column:1/-1;width:75%;justify-self:center}section{padding:55px 16px}.hero{min-height:82vh}}
+@media(max-width:420px){.gallery{grid-template-columns:1fr 1fr}.frame{padding:8px 8px 13px}.frame figcaption{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div><div class="hearts" id="hearts"></div>
+<button class="music" id="musicBtn" type="button">♫ Play our song</button>
+<audio id="song" src="assets/our-song.mp3" loop preload="none"></audio>
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">A little place made just for you</div>
+  <h1>Our Little<br><span style="color:#ffb5d3">Forever</span> 💗</h1>
+  <p class="sub">Every picture holds a memory, every memory brings me back to you. Come take a little walk through our story.</p>
+  <button class="primary" onclick="document.querySelector('#memories').scrollIntoView({behavior:'smooth'})">Enter our gallery ♥</button>
+</section>
+<section id="memories">
+  <div class="eyebrow">The moments I keep close</div>
+  <h2>Our sweetest memories</h2>
+  <p>Replace these sample photo files with your own pictures. Each frame can hold a favourite moment.</p>
+  <div class="gallery" id="gallery"></div>
+  <div class="gallery-note">Made with love, just for you ✧</div>
+</section>
+<section class="question" id="proposal">
+  <div class="question-card" id="questionCard">
+    <span class="big-heart">💗</span>
+    <div class="eyebrow">One little question</div>
+    <h2>Will you marry me?</h2>
+    <p>Out of all the places in the world, my favourite place will always be by your side. Will you make all our tomorrows ours?</p>
+    <div class="buttons">
+      <button class="primary" id="yesBtn">Yes, forever! 💍</button>
+      <button class="secondary" id="noBtn">Let me think 🙈</button>
+    </div>
+  </div>
+</section>
+<section class="final" id="final">
+  <span class="big-heart">💍💗🌹</span>
+  <div class="eyebrow">A new chapter begins</div>
+  <h2>It's a forever kind of love!</h2>
+  <p id="finalMessage">Thank you for choosing this beautiful journey with me. Here's to every laugh, every adventure, and every tomorrow together. ❤️</p>
+  <button class="secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Read our story again</button>
+</section>
+</main>
+<footer>Created with love · Our Little Forever</footer>
+<script>
+// EDIT THESE DETAILS: add your image filenames and captions here.
+// Put matching image files inside the "assets" folder.
+const memories = [
+  { image: "assets/photo1.jpg", caption: "The beginning of us" },
+  { image: "assets/photo2.jpg", caption: "A favourite memory" },
+  { image: "assets/photo3.jpg", caption: "My happy place" },
+  { image: "assets/photo4.jpg", caption: "Little moments, big love" },
+  { image: "assets/photo5.jpg", caption: "You make life brighter" },
+  { image: "assets/photo6.jpg", caption: "To many more memories" }
+];
+
+// Change this message to make the ending personal.
+const personalMessage = "Thank you for choosing this beautiful journey with me. Here's to every laugh, every adventure, and every tomorrow together. ❤️";
+document.getElementById("finalMessage").textContent = personalMessage;
+
+const gallery = document.getElementById("gallery");
+memories.forEach((memory, index) => {
+  const figure = document.createElement("figure");
+  figure.className = "frame";
+  figure.style.setProperty("--tilt", `${[-2,1.5,-1,2,-1.5,1][index % 6]}deg`);
+  const img = document.createElement("img");
+  img.src = memory.image;
+  img.alt = memory.caption;
+  img.loading = "lazy";
+  img.onerror = () => {
+    img.alt = "Add " + memory.image.replace("assets/","");
+    img.style.background = "linear-gradient(135deg,#f8bfd5,#8d416b)";
+  };
+  const caption = document.createElement("figcaption");
+  caption.textContent = memory.caption;
+  figure.append(img, caption);
+  gallery.appendChild(figure);
+});
+
+// Floating heart ambience
+const heartLayer = document.getElementById("hearts");
+for (let i = 0; i < 24; i++) {
+  const heart = document.createElement("span");
+  heart.className = "heart";
+  heart.textContent = ["♥","♡","✧"][i % 3];
+  heart.style.left = (Math.random() * 100) + "%";
+  heart.style.fontSize = (12 + Math.random() * 24) + "px";
+  heart.style.animationDuration = (9 + Math.random() * 12) + "s";
+  heart.style.animationDelay = (-Math.random() * 18) + "s";
+  heartLayer.appendChild(heart);
+}
+
+const song = document.getElementById("song");
+const musicBtn = document.getElementById("musicBtn");
+musicBtn.addEventListener("click", async () => {
+  if (song.paused) {
+    try { await song.play(); musicBtn.textContent = "♫ Pause our song"; }
+    catch { musicBtn.textContent = "Add music file first"; }
+  } else { song.pause(); musicBtn.textContent = "♫ Play our song"; }
+});
+
+document.getElementById("yesBtn").addEventListener("click", () => {
+  document.getElementById("questionCard").style.display = "none";
+  const final = document.getElementById("final");
+  final.classList.add("show");
+  final.scrollIntoView({behavior:"smooth", block:"center"});
+  for (let i = 0; i < 35; i++) {
+    const heart = document.createElement("span");
+    heart.className = "heart";
+    heart.textContent = ["♥","💗","💕","🌹"][i % 4];
+    heart.style.left = (Math.random() * 100) + "%";
+    heart.style.fontSize = (18 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+    heartLayer.appendChild(heart);
+  }
+});
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("click", () => {
+  noBtn.textContent = ["Are you sure? 🥺","One more thought? 💗","I'll be right here ❤️"][Math.floor(Math.random()*3)];
+  noBtn.style.transform = `translate(${Math.random()*50-25}px,${Math.random()*24-12}px)`;
+});
+</script>
+</body>
+</html>
